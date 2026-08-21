@@ -12,7 +12,9 @@ Design reference: [Figma prototype](https://www.figma.com/proto/Y5NIfTpeqcXXSTXB
 
 | | |
 | --- | --- |
-| ![Home, dark](docs/screenshots/01-home-dark.jpg) | ![Performance, dark](docs/screenshots/02-performance-dark.jpg) |
+| ![Home, dark](![Uploading image.png…]()
+) | ![Performance, dark](![Uploading image.png…]()
+) |
 | ![Ownership timeline](docs/screenshots/03-timeline-dark.jpg) | ![Home, light](docs/screenshots/04-home-light.jpg) |
 
 ---

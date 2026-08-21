@@ -9,7 +9,7 @@ Design reference: [Figma prototype](https://www.figma.com/proto/Y5NIfTpeqcXXSTXB
 ---
 
 ## Vedio
-[(https://www.loom.com/share/52a1e003e7474f8b8f14238d57051a01?focus_title=1&muted=1&from_recorder=1)]
+https://www.loom.com/share/52a1e003e7474f8b8f14238d57051a01?focus_title=1&muted=1&from_recorder=1
 
 ---
 

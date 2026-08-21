@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+next-env.d.ts
+*.tsbuildinfo
+.env*.local
+.DS_Store
+docs
+
+# personal notes, not part of the submission
+NEXTCAR-Project-Walkthrough.docx

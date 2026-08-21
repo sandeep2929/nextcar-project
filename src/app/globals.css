@@ -1,0 +1,265 @@
+@import "tailwindcss";
+
+/*
+  Theming
+  -------
+  Colour decisions live in one place as CSS custom properties. `data-theme`
+  on <html> flips the palette, so every component can stay theme-agnostic and
+  just use the semantic Tailwind utilities generated below (bg-surface,
+  text-ink, border-hairline, ...).
+*/
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  --surface: #eef0f3;
+  --surface-deep: #dfe3e8;
+  --ring-line: rgba(15, 18, 25, 0.07);
+  --star: rgba(15, 18, 25, 0.18);
+
+  --ink: #0d1016;
+  --ink-muted: #5d636e;
+  --ink-faint: #8f959f;
+
+  --accent: #d90429;
+  --accent-ink: #ffffff;
+  --accent-glow: rgba(217, 4, 41, 0.15);
+
+  --chip: rgba(255, 255, 255, 0.9);
+  --chip-hover: #ffffff;
+  --chip-border: rgba(15, 18, 25, 0.1);
+  --hairline: rgba(15, 18, 25, 0.12);
+
+  --card: rgba(255, 255, 255, 0.82);
+  --card-border: rgba(15, 18, 25, 0.1);
+
+  /* Rail and header buttons are drawn as lit spheres, not flat chips. On a
+     light surface the same treatment inverts: the fill darkens downward and
+     the halo becomes a soft drop shadow rather than a glow. */
+  --orb: radial-gradient(
+    130% 130% at 50% -10%,
+    #ffffff 0%,
+    #f3f5f8 45%,
+    #dfe3ea 100%
+  );
+  --orb-rim: inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -8px 16px -8px rgba(15, 18, 25, 0.28);
+  --orb-shadow: 0 6px 18px -8px rgba(15, 18, 25, 0.4),
+    0 0 22px -6px rgba(15, 18, 25, 0.12);
+  --tooltip: rgba(255, 255, 255, 0.94);
+  --road-glow: rgba(217, 4, 41, 0.16);
+  --milestone: rgba(15, 18, 25, 0.14);
+
+  --shadow-lift: 0 18px 40px -22px rgba(15, 18, 25, 0.45);
+  --spotlight: rgba(255, 255, 255, 0.95);
+  --beam: rgba(255, 255, 255, 0.85);
+  --vignette: rgba(15, 18, 25, 0.08);
+  --edge-shade: rgba(15, 18, 25, 0.05);
+
+  /* Stand-in for the hero photography: a car under a studio light, so the
+     circle reads as a photograph in both themes rather than a flat disc. */
+  --photo-sky: #3a4150;
+  --photo-from: #232833;
+  --photo-to: #05070b;
+  --photo-ink: #eef1f5;
+  --photo-ground: #171b24;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --surface: #08080a;
+  --surface-deep: #050506;
+  --ring-line: rgba(255, 255, 255, 0.045);
+  --star: rgba(255, 255, 255, 0.55);
+
+  --ink: #ffffff;
+  --ink-muted: #9a9aa4;
+  --ink-faint: #62626c;
+
+  --accent: #e10600;
+  --accent-ink: #ffffff;
+  --accent-glow: rgba(225, 6, 0, 0.35);
+
+  --chip: rgba(255, 255, 255, 0.06);
+  --chip-hover: rgba(255, 255, 255, 0.12);
+  --chip-border: rgba(255, 255, 255, 0.1);
+  --hairline: rgba(255, 255, 255, 0.12);
+
+  --card: rgba(255, 255, 255, 0.13);
+  --card-border: rgba(255, 255, 255, 0.14);
+
+  --orb: radial-gradient(
+    130% 130% at 50% -12%,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0.1) 38%,
+    rgba(255, 255, 255, 0.035) 72%,
+    rgba(255, 255, 255, 0.02) 100%
+  );
+  --orb-rim: inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -10px 20px -10px rgba(0, 0, 0, 0.75);
+  --orb-shadow: 0 0 30px -4px rgba(255, 255, 255, 0.12),
+    0 10px 26px -12px rgba(0, 0, 0, 0.9);
+  --tooltip: rgba(58, 58, 62, 0.92);
+  /* Sampled off the Figma frames: the wash under the road lands near
+     rgb(49,24,21) — smoky, not saturated. */
+  --road-glow: rgba(198, 98, 86, 0.3);
+  /* Flat plane behind the milestone copy. The frames read a uniform #4B4B4B
+     over near-black, i.e. white at ~27%. */
+  --milestone: rgba(255, 255, 255, 0.27);
+
+  --shadow-lift: 0 18px 40px -20px rgba(0, 0, 0, 0.9);
+  --spotlight: rgba(255, 255, 255, 0.3);
+  --beam: rgba(255, 255, 255, 0.26);
+  --vignette: rgba(0, 0, 0, 0.72);
+  --edge-shade: rgba(0, 0, 0, 0.75);
+
+  --photo-sky: #46505f;
+  --photo-from: #2b313c;
+  --photo-to: #04050a;
+  --photo-ink: #f2f4f8;
+  --photo-ground: #12151d;
+}
+
+@theme inline {
+  --color-surface: var(--surface);
+  --color-surface-deep: var(--surface-deep);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-faint: var(--ink-faint);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-chip: var(--chip);
+  --color-chip-hover: var(--chip-hover);
+  --color-chip-border: var(--chip-border);
+  --color-hairline: var(--hairline);
+  --color-card: var(--card);
+  --color-card-border: var(--card-border);
+
+  --font-display: var(--font-bevan), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+html,
+body {
+  height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Keep the focus ring visible for keyboard users without boxing in mouse users. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@keyframes ncFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ncFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ncPopIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ncDriftDash {
+  to {
+    stroke-dashoffset: -160;
+  }
+}
+
+@keyframes ncDriveIn {
+  from {
+    transform: translateX(64%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes ncPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 var(--accent-glow);
+  }
+  60% {
+    box-shadow: 0 0 0 12px transparent;
+  }
+}
+
+@keyframes ncTwinkle {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.nc-fade-up {
+  animation: ncFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.nc-fade-in {
+  animation: ncFadeIn 0.5s ease both;
+}
+
+.nc-pop-in {
+  animation: ncPopIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* The slanted milestone card from the Figma. Registered with `@utility` so it
+   accepts Tailwind variants (`sm:nc-skew`), the same shape being reused by the
+   timeline card and the pricing tiers. */
+@utility nc-skew {
+  transform: skewX(-11deg);
+}
+
+@utility nc-unskew {
+  transform: skewX(11deg);
+}
+
+.nc-track-dash {
+  animation: ncDriftDash 6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
